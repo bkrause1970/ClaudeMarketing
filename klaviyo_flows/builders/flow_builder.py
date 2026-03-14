@@ -124,7 +124,7 @@ class FlowBuilder:
         minutes: int = 0,
         hours: int = 0,
         days: int = 0,
-        timezone: str = "account",
+        timezone: str = "company",
         delay_until_time: str | None = None,
         delay_until_weekdays: list[str] | None = None,
     ) -> FlowBuilder:

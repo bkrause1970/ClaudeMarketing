@@ -9,11 +9,11 @@ async def main():
     payload = (
         FlowBuilder("3-Email Drip Sequence")
         .triggered_by_list("SLHXJh")
-        .add_send_email(subject="Email 1 — Welcome aboard!")
+        .add_send_email(template_id="TEMPLATE_ID_1")
         .add_time_delay(days=2)
-        .add_send_email(subject="Email 2 — Here's what you need to know")
+        .add_send_email(template_id="TEMPLATE_ID_2")
         .add_time_delay(days=2)
-        .add_send_email(subject="Email 3 — Let's get started")
+        .add_send_email(template_id="TEMPLATE_ID_3")
         .build_payload()
     )
 

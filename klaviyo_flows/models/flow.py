@@ -58,7 +58,6 @@ class Flow(BaseModel):
                 "type": "flow",
                 "attributes": {
                     "name": self.name,
-                    "status": self.status.value,
                     "definition": self.definition.to_dict(),
                 },
             }

@@ -57,8 +57,8 @@ class TestSendEmailAction:
         d = action.to_dict()
         assert d["type"] == "send-email"
         assert d["data"]["template_id"] == "TMPL_123"
-        assert d["data"]["subject"] == "Hello"
-        assert d["data"]["from_email"] == "test@example.com"
+        assert "subject" not in d["data"]
+        assert "from_email" not in d["data"]
 
 
 class TestSendSmsAction:
@@ -144,7 +144,7 @@ class TestFlowModel:
 
         assert payload["data"]["type"] == "flow"
         assert payload["data"]["attributes"]["name"] == "Test Flow"
-        assert payload["data"]["attributes"]["status"] == "draft"
+        assert "status" not in payload["data"]["attributes"]
         assert len(payload["data"]["attributes"]["definition"]["triggers"]) == 1
         assert len(payload["data"]["attributes"]["definition"]["actions"]) == 1
 

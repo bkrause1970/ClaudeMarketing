@@ -24,7 +24,7 @@ class TestFlowBuilder:
         # first action links to second
         assert actions[0]["links"]["next"] == actions[1]["temporary_id"]
         # second action has no next
-        assert actions[1]["links"] == {}
+        assert actions[1]["links"] == {"next": None}
         assert defn["entry_action_id"] == actions[0]["temporary_id"]
 
     def test_metric_trigger(self):

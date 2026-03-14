@@ -30,10 +30,8 @@ class ActionLinks(BaseModel):
     next_if_true: str | None = None
     next_if_false: str | None = None
 
-    def to_dict(self) -> dict[str, str]:
-        d: dict[str, str] = {}
-        if self.next is not None:
-            d["next"] = self.next
+    def to_dict(self) -> dict[str, str | None]:
+        d: dict[str, str | None] = {"next": self.next}
         if self.next_if_true is not None:
             d["next_if_true"] = self.next_if_true
         if self.next_if_false is not None:
@@ -75,7 +73,7 @@ class TimeDelayAction(BaseAction):
     value: int = 1
     unit: str = "hours"
     secondary_value: int = 0
-    timezone: str = "account"
+    timezone: str = "company"
     delay_until_time: str | None = None
     delay_until_weekdays: list[str] | None = None
 
@@ -118,14 +116,6 @@ class SendEmailAction(BaseAction):
         data: dict[str, Any] = {}
         if self.template_id:
             data["template_id"] = self.template_id
-        if self.subject:
-            data["subject"] = self.subject
-        if self.preview_text:
-            data["preview_text"] = self.preview_text
-        if self.from_email:
-            data["from_email"] = self.from_email
-        if self.from_name:
-            data["from_name"] = self.from_name
         d["data"] = data
         return d
 
