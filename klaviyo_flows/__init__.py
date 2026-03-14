@@ -23,6 +23,18 @@ from klaviyo_flows.models.triggers import (
     SegmentTrigger,
 )
 from klaviyo_flows.builders.flow_builder import FlowBuilder
+from klaviyo_flows.rest_connector import (
+    RestConnector,
+    BearerAuth,
+    HeaderAuth,
+    BasicAuth,
+    QueryParamAuth,
+    NoAuth,
+    ContentType,
+    HTTPError,
+    RateLimitedError,
+    ConnectorError,
+)
 
 __all__ = [
     "KlaviyoFlowsClient",
@@ -42,4 +54,14 @@ __all__ = [
     "DatePropertyTrigger",
     "SegmentTrigger",
     "FlowBuilder",
+    "RestConnector",
+    "BearerAuth",
+    "HeaderAuth",
+    "BasicAuth",
+    "QueryParamAuth",
+    "NoAuth",
+    "ContentType",
+    "HTTPError",
+    "RateLimitedError",
+    "ConnectorError",
 ]
